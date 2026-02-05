@@ -1,13 +1,16 @@
 import React from "react";
-import testData from "./API/API/TestData";
+// import testData from "./API/API/TestData";
 import GuestTable from "../Guest/GuestTable";
-const guestAPI = 'https://fsa-crud-2aa9294fe819.herokuapp.com/api/2511-FTB-CT-WEB-PT-JORGE-MIRANDA/guest';
+import GuestDetails from "../Guest/GuestDetails";
+const guestAPI = 'https://fsa-crud-2aa9294fe819.herokuapp.com/api/2511-FTB-CT-WEB-PT-JORGE-MIRANDA/guests';
 
 
 async function fetchGuests() {
   const response = await fetch(guestAPI);
   const result = await response.json();
-  return result;
+  console.log(result);
+  
+  return result.data;
 }
 
 
@@ -44,10 +47,20 @@ export default function App() {
 
     loadGuestDetails();
   }, [selectedGuestId]);
+
+  function handleSelect(id) {
+    setSelectedGuestId(id);
+  }
  
+  function handleBack(){
+    setSelectedGuestId(null);
+    setSelectedGuest(null);
+  }
+
   return(
     <>
-     <GuestTable guests={guests} onClick={}
+     <GuestTable guests={guests} onSelect={handleSelect} />
+     <GuestDetails guest={selectedGuest} back={handleBack} />
      
       
     </>
